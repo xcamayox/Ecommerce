@@ -1,0 +1,26 @@
+
+<a [routerLink]="['/products',product().id]">
+<div class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs">
+    <picture>
+        <img class="rounded-t-lg h-60 w-full object-contain object-center" [src]="product().image" alt="" />
+    </picture>
+    <a href="#">
+        <h5 class="mt-6 mb-2 text-xl font-semibold tracking-tight text-heading line-clamp-1">{{product().title}}</h5>
+    </a>
+    <p class="mb-6 text-body line-clamp-3">{{product().description}}</p>
+
+    <div class="flex justify-end my-4">
+      <button
+      class="inline-flex items-center gap-2 text-body bg-green-600
+      hover:bg-neutral-tertiary-medium
+      hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"
+      (click)="add($event)">
+
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-shopping-cart"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17h-11v-14h-2" /><path d="M6 5l14 1l-1 7h-13" /></svg>
+          Agregar al carrito
+      </button>
+
+    </div>
+
+</div>
+</a>

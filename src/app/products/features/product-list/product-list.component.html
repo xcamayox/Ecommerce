@@ -1,0 +1,33 @@
+
+{{productsState.state.status()}}
+<div class="mx-auto max-w-screen-xl">
+  @switch (productsState.state.status()) {
+    @case ("loading") {
+      <p>loading ...</p>
+    }
+    @case ("error") {
+      <p>Error</p>
+    }
+    @default {
+      <div class="flex justify-end my-6">
+
+      <button (click)="changePage()" type="button" class=" bg-green-700 border-collapse text-white bg-success box-border border border-transparent hover:bg-success-strong focus:ring-4 focus:ring-success-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Cambiar de pagina</button>
+      </div>
+
+        <div class="grid grid-cols-[repeat(4,300px)] gap-6">
+          @for (prod of productsState.state().products; track $index) {
+            <app-product-card
+              class="block"
+              [product]="prod"
+              (addToCar)="addToCar($event)"/>
+          }
+        </div>
+    }
+
+
+  }
+
+
+
+
+</div>
